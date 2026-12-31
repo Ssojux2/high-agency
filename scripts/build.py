@@ -68,7 +68,9 @@ def assemble(host: str) -> dict[str, File]:
         role = name.removeprefix("agents/")
         if name.startswith("agents/") and role in roles:
             # The host owns the frontmatter (tools, model, effort); the prompt is shared.
-            data = File(data.rstrip(b"\n") + b"\n\n" + roles[role])
+            # Join with the checkout's own line ending, so a CRLF checkout builds what it committed.
+            newline = b"\r\n" if b"\r\n" in data else b"\n"
+            data = File(data.rstrip(b"\r\n") + newline * 2 + roles[role])
         plugin[name] = data
     return plugin
 
