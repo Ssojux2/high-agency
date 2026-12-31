@@ -1,0 +1,87 @@
+name: High Agency CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            python: "3.10"
+          - os: ubuntu-latest
+            python: "3.12"
+          - os: macos-latest
+            python: "3.12"
+          - os: windows-latest
+            python: "3.12"
+          - os: windows-latest
+            python: "3.14"
+    runs-on: ${{ matrix.os }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Generated plugins match their sources
+        run: python scripts/build.py --check
+      - name: Repository tests
+        run: python -m unittest discover -s tests -p 'test_*.py'
+      - name: Claude Code regression tests
+        run: python -m unittest discover -s hosts/claude-code/tests -p 'test_*.py'
+      - name: Codex regression tests
+        run: python -m unittest discover -s hosts/codex/tests -p 'test_*.py'
+      - name: Antigravity regression tests
+        run: python -m unittest discover -s hosts/antigravity/tests -p 'test_*.py'
+      - name: Antigravity hook launcher diagnostic
+        run: python hosts/antigravity/plugins/high-agency/scripts/diagnose_hooks.py --agy-version 1.5.19
+
+  claude-cli:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install the validated Claude Code version
+        run: npm install --global @anthropic-ai/claude-code@2.1.358
+      - name: Validate plugin configuration and load components without inference
+        run: python hosts/claude-code/scripts/validate_claude_plugin.py
+      - name: Execute real Claude hooks with a local model fixture
+        run: python hosts/claude-code/scripts/validate_claude_hook_execution.py
+
+  codex-cli:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install the validated Codex version
+        run: npm install --global @openai/codex@0.180.0
+      - name: Install the plugin locally and query the model catalog without inference
+        run: python hosts/codex/scripts/validate_codex_plugin.py
