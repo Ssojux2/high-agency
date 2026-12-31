@@ -70,7 +70,10 @@ def assemble(host: str) -> dict[str, File]:
             # The host owns the frontmatter (tools, model, effort); the prompt is shared.
             # Join with the checkout's own line ending, so a CRLF checkout builds what it committed.
             newline = b"\r\n" if b"\r\n" in data else b"\n"
-            data = File(data.rstrip(b"\r\n") + newline * 2 + roles[role])
+            merged = File(data.rstrip(b"\r\n") + newline * 2 + roles[role])
+            # Windows reports every file as executable; keep whatever the host file reported.
+            merged.executable = data.executable
+            data = merged
         plugin[name] = data
     return plugin
 
