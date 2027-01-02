@@ -8,14 +8,9 @@
     hosts/<host>/plugins/high-agency/    generated: shared skills and roles overlaid with the adapter
     hosts/<host>/{tests,scripts,...}     that harness's regression suite, validators, and docs
 
-Apart from adapter/, hosts/<host>/ is laid out exactly like that harness's standalone repository.
-
 Usage:
     python scripts/build.py                  rebuild every host's plugin
     python scripts/build.py --check          fail if a committed plugin differs from a fresh build
-    python scripts/build.py --export HOST DEST
-                                             mirror hosts/HOST (without adapter/) into DEST, a checkout
-                                             of that harness's standalone repository
 """
 from __future__ import annotations
 
@@ -118,33 +113,16 @@ def differences(plugin: dict[str, File], destination: Path) -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--check", action="store_true")
-    parser.add_argument("--export", nargs=2, metavar=("HOST", "DEST"))
     arguments = parser.parse_args()
 
     problems = check_versions()
-    if arguments.export:
-        host, destination = arguments.export
-        if host not in hosts():
-            raise SystemExit(f"unknown host {host!r}; choose from {', '.join(hosts())}")
-        destination = Path(destination).resolve()
-        write(assemble(host), destination / "plugins" / PLUGIN)
-        # Everything else is copied over the checkout; nothing outside the plugin is deleted.
-        for name, data in files_under(HOSTS / host).items():
-            if name.startswith(("adapter/", f"plugins/{PLUGIN}/")):
-                continue
-            target = destination / name
-            target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(data)
-            target.chmod(0o755 if data.executable else 0o644)
-        print(f"exported {host} -> {destination}")
-    else:
-        for host in hosts():
-            plugin, destination = assemble(host), HOSTS / host / "plugins" / PLUGIN
-            if arguments.check:
-                problems += [f"{host}: {name} is stale" for name in differences(plugin, destination)]
-            else:
-                write(plugin, destination)
-                print(f"built {destination.relative_to(ROOT)} ({len(plugin)} files)")
+    for host in hosts():
+        plugin, destination = assemble(host), HOSTS / host / "plugins" / PLUGIN
+        if arguments.check:
+            problems += [f"{host}: {name} is stale" for name in differences(plugin, destination)]
+        else:
+            write(plugin, destination)
+            print(f"built {destination.relative_to(ROOT)} ({len(plugin)} files)")
     for problem in problems:
         print(problem, file=sys.stderr)
     return 1 if problems else 0

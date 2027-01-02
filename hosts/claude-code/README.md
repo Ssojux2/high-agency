@@ -4,7 +4,7 @@ High Agency is a lightweight coding scaffold that trusts the model. It states wh
 
 Current version: **1.0.0**
 
-> **High Agency now lives in [Ssojux2/high-agency](https://github.com/Ssojux2/high-agency).** That repository packages the same skills for every harness and is where changes land first; install from there. This repository is a mirror of its `hosts/claude-code/` directory and carries the identical Claude Code plugin.
+> This directory holds the Claude Code edition of [High Agency](../../README.md). Shared guidance lives in `skills/` and `roles/` at the repository root.
 
 ## Prerequisites
 
@@ -29,9 +29,9 @@ That one-step form needs Claude Code 2.1.275 or later. On older clients:
 /plugin install high-agency@high-agency
 ```
 
-### Switching an existing install to the unified repository
+### Switching from `high-agency-claude-code`
 
-Both repositories publish a marketplace named `high-agency`, so the old one has to be removed before the new one can be added:
+That repository is archived at 0.18.0. Its marketplace is also named `high-agency`, so it has to be removed before this one can be added:
 
 ```bash
 claude plugin uninstall high-agency@high-agency
@@ -39,8 +39,6 @@ claude plugin marketplace remove high-agency
 claude plugin marketplace add Ssojux2/high-agency
 claude plugin install high-agency@high-agency
 ```
-
-This repository stays installable (`Ssojux2/high-agency-claude-code`) and ships the same plugin.
 
 Start a new session after installation so bundled agents and hooks are loaded.
 

@@ -4,7 +4,7 @@ High Agency is a lightweight coding scaffold that trusts the model. It states wh
 
 Current version: **1.0.0**
 
-> **High Agency now lives in [Ssojux2/high-agency](https://github.com/Ssojux2/high-agency).** That repository packages the same skills for every harness and is where changes land first; install from there. This repository is a mirror of its `hosts/codex/` directory and carries the identical Codex plugin.
+> This directory holds the Codex edition of [High Agency](../../README.md). Shared guidance lives in `skills/` and `roles/` at the repository root.
 
 ## Prerequisites
 
@@ -25,9 +25,9 @@ codex plugin marketplace add Ssojux2/high-agency
 
 Then open `/plugins`, install **high-agency**, and review/trust the bundled hooks.
 
-### Switching an existing install to the unified repository
+### Switching from `high-agency-codex`
 
-Both repositories publish a marketplace named `high-agency`, so the old one has to be removed before the new one can be added:
+That repository is archived at 0.18.0. Its marketplace is also named `high-agency`, so it has to be removed before this one can be added:
 
 ```bash
 codex plugin remove high-agency@high-agency
@@ -36,7 +36,7 @@ codex plugin marketplace add Ssojux2/high-agency
 codex plugin add high-agency@high-agency
 ```
 
-Then review and trust the bundled hooks again in `/plugins`. This repository stays installable (`Ssojux2/high-agency-codex`) and ships the same plugin.
+Then review and trust the bundled hooks again in `/plugins`.
 
 **0.12.1 hook fix:** Impact parsing stays within individual lines. This fixes a reproducible 12-second hook timeout on whitespace-heavy assistant responses while preserving the first valid estimate. Native Windows, Linux, and macOS run the regression coverage. Codex keeps its own supported Stop decision format.
 

@@ -23,9 +23,9 @@ Where the harness supports hooks, a small guard holds each task to its own state
 | Google Antigravity | clone this repository, then `agy plugin install ./high-agency/hosts/antigravity` | skills, six role agents, hooks |
 | Any harness that reads Agent Skills (Cursor, Gemini CLI, Copilot, OpenCode, …) | `npx skills add Ssojux2/high-agency --skill high-agency-coding --skill high-agency-unit --skill bounded-autonomy` | the three shared skills, without hooks or bundled roles |
 
-### Switching from a per-harness repository
+### Switching from an archived per-harness repository
 
-The per-harness repositories publish a marketplace with the same name, `high-agency`, so remove the old one before adding this one:
+`high-agency-claude-code`, `high-agency-codex`, and `high-agency-agy` are archived at 0.18.0 and get no further updates. Their marketplaces share the name `high-agency` with this one, so remove the old one before adding this one:
 
 ```bash
 # Claude Code
@@ -43,7 +43,7 @@ codex plugin add high-agency@high-agency
 
 Start a new session after installing so skills, agents, and hooks are loaded. Hooks need Python 3.10+ on the PATH the harness inherits; each harness's own README under `hosts/` has the exact launcher requirement.
 
-The Claude Code and Codex installs were exercised from this repository's root marketplaces with Claude Code 2.1.358 and Codex 0.180.0, and the skills CLI lists the shared skills from the repository root. The Antigravity path follows the layout of the standalone Antigravity repository and has not been run against an `agy` CLI.
+The Claude Code and Codex installs were exercised from this repository's root marketplaces with Claude Code 2.1.358 and Codex 0.180.0, and the skills CLI lists the shared skills from the repository root. The Antigravity path has not been run against an `agy` CLI.
 
 ## The skills
 
@@ -83,14 +83,6 @@ scripts/build.py                     assembles the plugins and checks they are u
 .claude-plugin/, .agents/plugins/    root marketplaces for Claude Code and Codex
 ```
 
-Apart from `adapter/`, each `hosts/<harness>/` directory is laid out exactly like that harness's mirror repository. The mirrors stay installable and carry the identical plugin, but changes land here first:
-
-| Harness | Mirror |
-|---|---|
-| Claude Code | [Ssojux2/high-agency-claude-code](https://github.com/Ssojux2/high-agency-claude-code) |
-| Codex | [Ssojux2/high-agency-codex](https://github.com/Ssojux2/high-agency-codex) |
-| Google Antigravity | [Ssojux2/high-agency-agy](https://github.com/Ssojux2/high-agency-agy) |
-
 ## Development
 
 Edit guidance in `skills/` and `roles/`, and harness specifics in `hosts/<harness>/adapter/`. Never edit a generated `plugins/high-agency/` directory.
@@ -102,12 +94,6 @@ python -m unittest discover -s tests
 python -m unittest discover -s hosts/claude-code/tests
 python -m unittest discover -s hosts/codex/tests
 python -m unittest discover -s hosts/antigravity/tests
-```
-
-To publish a harness to its standalone repository, mirror it into a checkout:
-
-```bash
-python scripts/build.py --export claude-code ../high-agency-claude-code
 ```
 
 Adding a harness means adding `hosts/<name>/adapter/` with a manifest, a `skills/high-agency-coding/references/model-routing.md`, and whatever hook wiring the harness supports.
