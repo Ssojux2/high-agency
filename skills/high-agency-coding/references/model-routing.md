@@ -1,10 +1,10 @@
 # Model routing — any harness
 
-Read this when a task may be better served by another model or agent than the current main thread. This is the harness-neutral edition: it bundles no roles and names no models, because it cannot know which ones your harness offers. The Claude Code, Codex, and Antigravity plugins replace this file with one that does.
+Read this when handing work to another model or agent. This is the harness-neutral edition: it bundles no roles and names no models, because it cannot know which ones your harness offers. The Claude Code, Codex, and Antigravity plugins replace this file with one that does.
 
 ## Goal
 
-Spend each subtask on the cheapest model that can do it reliably, and put the strongest reasoning where one decision changes everything after it. The main thread stays the integrator and owns the result. Delegation has a cost (handoff, duplicated context, a second thing to verify), so it has to buy something: lower cost, a stronger view of the bottleneck, or real parallelism.
+Spend each subtask on the cheapest model that can do it reliably, and put the strongest reasoning where one decision changes everything after it. The main thread stays the integrator and owns the result. Delegate actively: any piece of work larger than its own handoff goes to the subagent or tier that fits it.
 
 ## Routes
 

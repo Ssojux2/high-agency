@@ -74,7 +74,7 @@ This is an instruction change. It does not claim a measured quality or cost gain
 
 ## Core behavior
 
-`high-agency-coding` defaults to **single-agent execution with the current model**, and treats plan artifacts, TDD, worktrees, subagent fan-out, `/swarm`, full suites, and review stages as tools the model reaches for when they pay, not as stages. The exception is the bundled roles: when part of a task fits one, the main thread calls it as a subagent unless the work is smaller than its handoff.
+`high-agency-coding` has the main thread **use subagents actively**: exploration, implementation packages, verification, and hard decisions go to the bundled role that fits, and only work smaller than its own handoff stays on the main thread. It treats plan artifacts, TDD, worktrees, `/swarm`, full suites, and review stages as tools the model reaches for when they pay, not as stages.
 
 A task is done when:
 
@@ -97,7 +97,7 @@ Feature work lands on its own branch (`feat/…`, `fix/…`, `refactor/…`), wi
 
 | Version | Change |
 |---|---|
-| 1.0.0 | `high-agency-coding` tells the main thread to call a matching bundled role as a subagent instead of playing that role itself. Hooks, roles, and routes unchanged. |
+| 1.0.0 | `high-agency-coding` drops the single-agent default and tells the main thread to use subagents actively, calling the bundled role that fits. Routing references and evaluation scenarios match. Hooks, roles, routes, and unit tiers unchanged. |
 | 0.18.0 | Skills and role prompts rewritten as goal statements; routing reference records the current tier mapping. Hooks unchanged. |
 | 0.17.0 | Initial Antigravity release, with unit difficulty tiers T1–T4. |
 
@@ -105,7 +105,7 @@ Inherited from the Claude Code plugin: feature branch and pull request (0.16.0),
 
 ## Adaptive Antigravity subagent routing
 
-When delegation has real leverage, the plugin bundles six custom subagents (`plugins/high-agency/agents/*.md`) mapped to Antigravity's native `invoke_subagent` `Model` tiers (`flash_lite`, `flash`, `pro`, `inherit`):
+The plugin hands work to six bundled custom subagents (`plugins/high-agency/agents/*.md`) mapped to Antigravity's native `invoke_subagent` `Model` tiers (`flash_lite`, `flash`, `pro`, `inherit`):
 
 | Role | Model tier / desired effort | Tools | Purpose |
 |---|---|---|---|

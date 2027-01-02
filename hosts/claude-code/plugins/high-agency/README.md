@@ -2,7 +2,7 @@
 
 Version: **1.0.0**
 
-Version 1.0.0 adds one instruction to `high-agency-coding`: when part of a task fits a bundled role, the main thread calls that role as a subagent instead of playing it. Hooks, roles, routes, and unit tiers are unchanged.
+Version 1.0.0 drops the single-agent default: `high-agency-coding` tells the main thread to use subagents actively and call the bundled role that fits, keeping only work smaller than its own handoff. Hooks, roles, routes, and unit tiers are unchanged.
 
 Version 0.18.0 rewrites the skills and role prompts as goal statements: they say what a finished task, unit, or pass looks like and leave the method to the model. The routing reference names the models the aliases resolve to today (Haiku 5.5, Sonnet 5.6, Opus 5.6, Fable 5.2). Hooks, the preflight format, the roles, and the T1–T4 unit tiers are unchanged.
 
@@ -39,7 +39,7 @@ Lightweight Claude Code plugin containing:
 
 ## Routing and evidence
 
-The current main model stays the integrator. Native subtask delegation is optional skill guidance; plugin code does not force dispatch or launch agents. Inspect the selected Haiku/Sonnet/Opus/Fable family in the active host's current catalog and use only supported effort controls. An exact model ID is valid only when the exposed native input schema accepts it; an alias-only schema requires a supported family alias. Versionless role aliases are compatibility defaults and do not guarantee freshness or served identity. Preserve explicit user/admin pins and record supported fallbacks.
+The current main model stays the integrator. Active delegation to native subagents is skill guidance; plugin code does not force dispatch or launch agents. Inspect the selected Haiku/Sonnet/Opus/Fable family in the active host's current catalog and use only supported effort controls. An exact model ID is valid only when the exposed native input schema accepts it; an alias-only schema requires a supported family alias. Versionless role aliases are compatibility defaults and do not guarantee freshness or served identity. Preserve explicit user/admin pins and record supported fallbacks.
 
 Catalog query success, freshness, account entitlement/availability, native dispatch, and served-model evidence are separate checks. An alias, allowlist, or successful catalog parse does not establish all of them.
 

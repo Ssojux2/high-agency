@@ -147,13 +147,13 @@ be recorded separately; they are not produced by the automated checks above.
 Main-request model switching via Claude Mods is an optional future feature. This
 release preserves the existing main-model policy and improves delegation evidence.
 
-## 1.0.0 roles-as-subagents checks (2027-01-02)
+## 1.0.0 active delegation checks (2027-01-02)
 
-This release adds one instruction to `high-agency-coding`: when part of a task fits a bundled role, the main thread calls that role as a subagent. Hook code, roles, and the routing reference are unchanged.
+This release drops the single-agent default: `high-agency-coding` and the routing reference tell the main thread to use subagents actively. Hook code, roles, routes, and unit tiers are unchanged.
 
 Local Linux checks with Python 3.13: 200 tests discovered, 194 passed and 6 skipped; `scripts/validate_claude_plugin.py` and `scripts/validate_claude_hook_execution.py` passed on Claude Code 2.1.358.
 
-Not run: an authenticated session. How often a model dispatches the roles under this instruction is not established; that needs `evals/routing-scenarios.md`.
+Not run: an authenticated session. How often a model dispatches the roles under this guidance is not established; that needs `evals/routing-scenarios.md`.
 
 ## 0.18.0 goal-first guidance checks (2026-12-31)
 

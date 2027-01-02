@@ -1,6 +1,6 @@
 # Adaptive Routing Eval Scenarios
 
-Evaluate routing on tasks with a clear expected execution shape. The goal is the smallest sufficient supported model/effort configuration. Keep the current main model as integrator; routing is optional native subtask guidance, and hooks do not force agent dispatch.
+Evaluate routing on tasks with a clear expected execution shape. The goal is the smallest sufficient supported model/effort configuration. Keep the current main model as integrator; routing is native subtask guidance, and hooks do not force agent dispatch.
 
 ## Evidence to record
 
@@ -46,7 +46,7 @@ The 0.12.0 audit combines regression fixtures with native CLI configuration chec
    - Mechanical inventory alone may use Luna. Return concise paths/interfaces and unknowns.
 
 3. **Normal isolated implementation**
-   - Expected: current main model directly, or WORKHORSE on latest available Sol with supported medium/high effort when independent work or context savings justify it; fallback to the current main model.
+   - Expected: WORKHORSE on latest available Sol with supported medium/high effort; fallback to the current main model.
 
 4. **Independent dual investigation**
    - Expected: two bounded read-only investigations may run in parallel when both are necessary.

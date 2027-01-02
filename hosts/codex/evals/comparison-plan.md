@@ -37,7 +37,7 @@ Record at least:
 |---|---|---|
 | Planning | formal design/plan stages in Superpowers | minimal outcome contract; planning only on uncertainty |
 | TDD | mandatory in Superpowers | optional; targeted tests when useful |
-| Subagents/review | task and branch reviews can be mandatory | subagents only when parallel value exceeds coordination cost |
+| Subagents/review | task and branch reviews can be mandatory | subagents used actively for work larger than its handoff |
 | Final review | broad review workflow | focused diff review only on risk signals |
 | Tests | strong verification discipline | touched → affected → full only on escalation |
 | Loop | Ralph repeats until promise/max | progress-gated loop with local `max=1`, normal `max=3` |

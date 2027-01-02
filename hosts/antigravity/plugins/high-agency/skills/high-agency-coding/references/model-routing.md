@@ -1,10 +1,10 @@
 # Model routing — Google Antigravity
 
-Read this when a task may be better served by another model or agent than the current main thread. It lists what this harness offers. Whether to use any of it is your judgment.
+Read this when handing work to another model or agent. It lists what this harness offers; use it actively.
 
 ## Goal
 
-Spend each subtask on the cheapest model that can do it reliably, and put the strongest reasoning where one decision changes everything after it. The main thread stays the integrator and owns the result. Delegation has a cost (handoff, duplicated context, a second thing to verify), so it has to buy something: lower cost, a stronger view of the bottleneck, or real parallelism.
+Spend each subtask on the cheapest model that can do it reliably, and put the strongest reasoning where one decision changes everything after it. The main thread stays the integrator and owns the result. Delegate actively: any piece of work larger than its own handoff goes to the role that fits it.
 
 Delegate through `invoke_subagent` with a bundled role. Do not start `/swarm` unprompted.
 
