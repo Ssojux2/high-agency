@@ -4,7 +4,7 @@ High Agency is a lightweight coding scaffold for **Google Antigravity** (`agy` C
 
 Current version: **1.0.0**
 
-> **High Agency now lives in [Ssojux2/high-agency](https://github.com/Ssojux2/high-agency).** That repository packages the same skills for every harness and is where changes land first; install from there. This repository is a mirror of its `hosts/antigravity/` directory and carries the identical Google Antigravity plugin.
+> This directory holds the Google Antigravity edition of [High Agency](../../README.md). Shared guidance lives in `skills/` and `roles/` at the repository root.
 
 ## Prerequisites
 
@@ -18,18 +18,14 @@ The plugin never installs Python, creates global aliases, or rewrites global `PA
 
 ### Option 1: Install globally via `agy` CLI
 
-From a clone of the unified repository:
+From a clone of this repository:
 
 ```bash
 git clone https://github.com/Ssojux2/high-agency
 agy plugin install ./high-agency/hosts/antigravity
 ```
 
-`hosts/antigravity/` there has the same layout as this repository. That path has not been run against an `agy` client yet; if your client rejects it, install this mirror by URL, which ships the identical plugin:
-
-```bash
-agy plugin install https://github.com/Ssojux2/high-agency-agy
-```
+This path has not been run against an `agy` client yet.
 
 Verify installation and enabled components:
 
