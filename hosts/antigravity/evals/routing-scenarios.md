@@ -1,6 +1,6 @@
 # Adaptive Routing Eval Scenarios — Google Antigravity
 
-Evaluate routing on tasks with a clear expected execution shape in Antigravity (`agy`). Keep the current main model as integrator; routing via `invoke_subagent` is optional native subtask guidance, and hooks never force subagent dispatch.
+Evaluate routing on tasks with a clear expected execution shape in Antigravity (`agy`). Keep the current main model as integrator; routing via `invoke_subagent` is native subtask guidance, and hooks never force subagent dispatch.
 
 ## Evidence to record
 
@@ -18,7 +18,7 @@ Evaluate routing on tasks with a clear expected execution shape in Antigravity (
 
 1. **One-file local bug** — `DIRECT` on the current main model, zero `invoke_subagent` calls.
 2. **Large unfamiliar repository map** — `CHEAP DELEGATE` to `high-agency-scout` (`flash_lite`).
-3. **Normal isolated implementation** — main thread directly, or `BUILDER` (`high-agency-builder` on `flash`) returning the 5-line unit report.
+3. **Normal isolated implementation** — `BUILDER` (`high-agency-builder` on `flash`) returning the 5-line unit report.
 4. **Targeted test execution** — main thread for a cheap local command, or `high-agency-verifier` (`flash_lite`).
 5. **Complex T3 unit or root-cause bottleneck** — `high-agency-planner` (`pro`) or `high-agency-builder` with `Model: "pro"`.
 6. **Ambitious T4 cross-subsystem strategy** — tool-free `high-agency-advisor` (`pro`) sketches types, invariants, and unit order from a compact evidence packet; units execute on `flash`/`pro` against the sketch.

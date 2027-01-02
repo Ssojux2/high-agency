@@ -127,6 +127,12 @@ Authenticated task-quality, entitlement, background event delivery and token-cos
 measurements are separate release evidence. Passing subprocess fixtures should
 never be reported as an authenticated end-to-end model test.
 
+## 1.0.0 active delegation checks (2027-01-02)
+
+This release drops the single-agent default: `high-agency-coding` and the routing reference tell the main thread to use subagents actively. Hook code, the catalog helper, routes, and unit tiers are unchanged.
+
+Local Linux checks with Python 3.13: 221 tests discovered, 215 passed and 6 skipped; `scripts/validate_codex_plugin.py` passed on Codex 0.180.0 and listed the plugin at version 1.0.0. Hook trust and inference were not exercised.
+
 ## 0.18.0 goal-first guidance checks (2026-12-31)
 
 This release rewrites the skills as goal statements, adds the T1–T4 unit difficulty tiers, and updates the routing reference to the current releases (GPT-6 Luna, GPT-6.1 Terra, GPT-6.2 Sol, GPT-6.3 Astra). Hook code, launchers, the catalog helper, the five-line preflight block, and the continuation marker are unchanged.

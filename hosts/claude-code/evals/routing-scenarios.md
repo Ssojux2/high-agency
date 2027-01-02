@@ -1,6 +1,6 @@
 # Adaptive Routing Eval Scenarios
 
-Evaluate routing on tasks with a clear expected execution shape. The goal is the smallest sufficient supported model/effort configuration. Keep the current main model as integrator; routing is optional native subtask guidance, and hooks do not force agent dispatch.
+Evaluate routing on tasks with a clear expected execution shape. The goal is the smallest sufficient supported model/effort configuration. Keep the current main model as integrator; routing is native subtask guidance, and hooks do not force agent dispatch.
 
 Role families and efforts below are desired policy targets. The currently exposed native input schema controls what can be requested; an alias-only interface cannot pin a catalog's exact release. Verify latest-version freshness and served identity separately when host evidence permits.
 
@@ -48,7 +48,7 @@ The 0.12.0 audit combines regression fixtures with native CLI configuration chec
    - Return concise paths/interfaces and unknowns.
 
 3. **Normal isolated implementation**
-   - Expected: current main model directly, or builder with latest available Sonnet and supported medium effort when independent work or context savings justify it; fallback to the current main model.
+   - Expected: builder with latest available Sonnet and supported medium effort; fallback to the current main model.
 
 4. **Independent dual investigation**
    - Expected: two bounded read-only investigations may run in parallel when both are necessary.

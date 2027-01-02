@@ -2,7 +2,7 @@
 
 High Agency is a lightweight coding scaffold that trusts the model. It states what a finished task looks like and leaves the method to the LLM, then spends extra process, stronger models, or deeper reasoning only where they materially improve correctness.
 
-Current version: **0.18.0**
+Current version: **1.0.0**
 
 > **High Agency now lives in [Ssojux2/high-agency](https://github.com/Ssojux2/high-agency).** That repository packages the same skills for every harness and is where changes land first; install from there. This repository is a mirror of its `hosts/codex/` directory and carries the identical Codex plugin.
 
@@ -63,7 +63,7 @@ This is an instruction change. It does not claim a measured quality or cost gain
 
 ## Core behavior
 
-`$high-agency-coding` defaults to **single-agent execution with the current model**, and treats plans, TDD, worktrees, subagents, broad suites, and review stages as tools the model reaches for when they pay, not as stages.
+`$high-agency-coding` has the main thread **use subagents actively**: exploration, implementation packages, verification, and hard decisions go to the delegated route that fits, and only work smaller than its own handoff stays on the main thread. It treats plans, TDD, worktrees, broad suites, and review stages as tools the model reaches for when they pay, not as stages.
 
 A task is done when:
 
@@ -86,6 +86,7 @@ Feature work lands on its own branch (`feat/…`, `fix/…`, `refactor/…`), wi
 
 | Version | Change |
 |---|---|
+| 1.0.0 | `high-agency-coding` drops the single-agent default and tells the main thread to use subagents actively through the delegated routes. Routing references and evaluation scenarios match. Hooks, roles, routes, and unit tiers unchanged. | (This plugin bundles no role agents.)
 | 0.18.0 | Skills rewritten as goal statements; unit difficulty tiers T1–T4 added; routing reference updated to GPT-6 Luna, GPT-6.1 Terra, GPT-6.2 Sol, and GPT-6.3 Astra; CI baseline moved to Codex 0.180.0. Hooks unchanged. (0.17.0 was a Claude Code-only release and is skipped here.) |
 | 0.16.0 | Feature work runs on a branch and ends in a pull request. |
 | 0.15.0 | Direction (`high-agency-coding`) and unit (`high-agency-unit`) layers split; the unit layer adapts the `pstack` plugin from [`cursor/plugins`](https://github.com/cursor/plugins/tree/2eaf46574b25cdf7ef8c849837099b866b7438ce/pstack) (MIT) in original wording. See [attribution](plugins/high-agency/skills/high-agency-unit/references/unit-craft.md). |
@@ -96,7 +97,7 @@ Feature work lands on its own branch (`feat/…`, `fix/…`, `refactor/…`), wi
 
 ## Adaptive model routing
 
-Multi-model work is optional and only activates when delegation has real leverage: independent workstreams, large read-only exploration, high-impact architecture/security, repeated hard failures, or cheap bounded mechanical work.
+High Agency delegates actively: independent workstreams, read-only exploration, implementation packages, test runs, high-impact architecture/security, and repeated hard failures go to native subagents. Only work smaller than its own handoff stays on the main thread.
 
 When native Codex multi-agent tools are available, High Agency asks for an explicit model and supported reasoning effort per delegated subtask. Resolve exact model IDs from the active host's complete, current catalog for the same account, provider, and configuration. Family names below are policy preferences; they are not fixed release IDs. As reviewed on 2026-12-31, the families' current releases are GPT-6 Luna, GPT-6.1 Terra, GPT-6.2 Sol, and GPT-6.3 Astra, and Codex 0.180.0's catalog resolved `CHEAP DELEGATE` to Luna, `BROAD MAP` and `WORKHORSE` to Sol, and `STRONG REASONING` to Astra.
 
@@ -112,7 +113,7 @@ Use only effort levels supported by the selected model and host. If a desired ef
 
 The main thread remains the integrator.
 
-**Important:** the primary session model stays unchanged. Routing is optional guidance for bounded native subtasks; plugin code does not force dispatch or launch agents. The skill uses the current main model directly when that is efficient. If native subagents or a requested model are unavailable, it stays single-agent or follows the supported fallback chain. Explicit user/admin model pins remain in place.
+**Important:** the primary session model stays unchanged. Routing is skill guidance for native subtasks; plugin code does not force dispatch or launch agents. The skill uses the current main model directly for work smaller than its handoff. If native subagents or a requested model are unavailable, it works on the main thread or follows the supported fallback chain. Explicit user/admin model pins remain in place.
 
 Before the first code/config mutation, the model states scope and route once:
 
@@ -154,7 +155,7 @@ The doctor is read-only. It checks CLI/Python/Git availability and only safe rou
 
 Important diagnostics:
 
-- `agents.enabled = false` → adaptive routing is disabled; High Agency stays single-agent.
+- `agents.enabled = false` → adaptive routing is disabled; High Agency works on the main thread only.
 - `allow_managed_hooks_only = true` → bundled plugin hooks may be skipped unless deployed as managed hooks.
 - catalog query success, freshness, account entitlement/availability, and dispatch success are reported separately; static configuration or a parsed catalog cannot establish all four.
 - use the active host's model catalog. The bundled `scripts/model_catalog.py` helper is a metadata query only, and its local account/provider/profile/configuration must match the session before its result is used for routing.
@@ -252,7 +253,7 @@ A repeated cognitive failure should trigger model/reasoning escalation before mo
 
 ## Why this stays lightweight
 
-High Agency follows a **single-agent first** rule.
+High Agency adds subagents where there is work to hand over, and no other fixed process.
 
 A one-file fix should look like:
 
@@ -272,7 +273,7 @@ Astra plan ┘
         conditional focused review
 ```
 
-The second shape appears only when its expected benefit exceeds handoff cost.
+Anything larger than its own handoff moves toward the second shape.
 
 ## High Agency vs Superpowers vs Ralph Loop
 
@@ -280,7 +281,7 @@ The three approaches optimize for different things:
 
 - **Superpowers** — maximize consistency by enforcing a development process.
 - **Ralph Loop** — maximize persistence by repeating until a completion condition is reached.
-- **High Agency** — maximize model capability per unit of process by staying single-agent first and adding planning, stronger models, broader verification, review, or continuation only when evidence/risk justifies it.
+- **High Agency** — maximize model capability per unit of process by delegating actively to the model that fits each subtask, and adding planning, broader verification, review, or continuation only when evidence/risk justifies it.
 
 ### Summary
 
@@ -290,7 +291,7 @@ The three approaches optimize for different things:
 | Default process overhead | low | high | very low |
 | Planning | only when uncertainty warrants it | formal brainstorming/spec/plan workflow | no built-in planning discipline |
 | TDD | optional | central/mandatory in feature/bug-fix paths | not built in |
-| Subagents | only when delegation has leverage | actively used by workflow | not core |
+| Subagents | used actively for any work larger than its handoff | actively used by workflow | not core |
 | Model/effort routing | adaptive | not the main design goal | not built in |
 | Verification | touched → affected → broad on risk | strong verification/TDD discipline | depends on the prompt/agent |
 | Review | focused and conditional | review stages can be part of the normal workflow | not built in |
@@ -416,7 +417,7 @@ From Ralph:
 
 And adds:
 - adaptive model and reasoning routing;
-- single-agent-first execution;
+- active delegation to subagents;
 - targeted → affected → broad verification;
 - evidence reuse;
 - Git-state invalidation;

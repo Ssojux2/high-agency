@@ -40,6 +40,14 @@ python plugins/high-agency/scripts/diagnose_hooks.py
 | Long response hides `Impact:` or `<!-- high-agency:continue -->` | Antigravity compacts `transcript.jsonl` with `truncated_fields`; `state_store.canonical_transcript_path` automatically resolves paired `transcript_full.jsonl` files when present. |
 | Stop hook does not block `Ctrl+C` or errors | Intentional: `stop_loop.py` checks `terminationReason` and immediately returns `{"decision": "stop"}` unless `terminationReason` is `NO_TOOL_CALL` (or omitted). |
 
+## 1.0.0 active delegation checks (2027-01-02)
+
+This release drops the single-agent default: `high-agency-coding` and the routing reference tell the main thread to use subagents actively. Hook code, roles, routes, and unit tiers are unchanged.
+
+Local Linux checks with Python 3.13: 39 tests passed, and `plugins/high-agency/scripts/diagnose_hooks.py --agy-version 1.5.19` passed.
+
+Not run: anything against an `agy` CLI, which was not available. How often a model dispatches the roles under this guidance is not established.
+
 ## 0.18.0 goal-first guidance checks (2026-12-31)
 
 This release rewrites the skills and role prompts as goal statements and records the current tier mapping in the routing reference. `hooks.json`, the hook scripts, role tier/effort metadata, the five-line preflight block, and the continuation marker are unchanged.

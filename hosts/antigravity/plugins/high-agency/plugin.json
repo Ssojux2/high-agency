@@ -2,7 +2,7 @@
   "$schema": "https://antigravity.google/schemas/v1/plugin.json",
   "name": "high-agency",
   "displayName": "High Agency",
-  "version": "0.18.0",
+  "version": "1.0.0",
   "description": "Goal-first coding guidance that trusts the model: clear outcomes, impact calibration, flash_lite/flash/pro subagent roles, evidence-based verification, and bounded autonomous iteration for Google Antigravity.",
   "logo": "assets/logo.svg",
   "author": {

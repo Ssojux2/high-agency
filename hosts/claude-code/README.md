@@ -2,7 +2,7 @@
 
 High Agency is a lightweight coding scaffold that trusts the model. It states what a finished task looks like and leaves the method to the LLM, then spends extra process, stronger models, or deeper effort only where they materially improve correctness.
 
-Current version: **0.18.0**
+Current version: **1.0.0**
 
 > **High Agency now lives in [Ssojux2/high-agency](https://github.com/Ssojux2/high-agency).** That repository packages the same skills for every harness and is where changes land first; install from there. This repository is a mirror of its `hosts/claude-code/` directory and carries the identical Claude Code plugin.
 
@@ -70,7 +70,7 @@ This is an instruction change. It does not claim a measured quality or cost gain
 
 ## Core behavior
 
-`high-agency-coding` defaults to **single-agent execution with the current model**, and treats plans, TDD, worktrees, subagents, full suites, and review stages as tools the model reaches for when they pay, not as stages.
+`high-agency-coding` has the main thread **use subagents actively**: exploration, implementation packages, verification, and hard decisions go to the bundled role that fits, and only work smaller than its own handoff stays on the main thread. It treats plans, TDD, worktrees, full suites, and review stages as tools the model reaches for when they pay, not as stages.
 
 A task is done when:
 
@@ -93,6 +93,7 @@ Feature work lands on its own branch (`feat/…`, `fix/…`, `refactor/…`), wi
 
 | Version | Change |
 |---|---|
+| 1.0.0 | `high-agency-coding` drops the single-agent default and tells the main thread to use subagents actively, calling the bundled role that fits. Routing references and evaluation scenarios match. Hooks, roles, routes, and unit tiers unchanged. |
 | 0.18.0 | Skills and role prompts rewritten as goal statements; routing reference updated to Haiku 5.5, Sonnet 5.6, Opus 5.6, and Fable 5.2; CI baseline moved to Claude Code 2.1.358. Hooks unchanged. |
 | 0.17.0 | Unit difficulty tiers T1–T4 pick Sonnet, Opus, or a Fable sketch for delegated units. |
 | 0.16.0 | Feature work runs on a branch and ends in a pull request. |
@@ -104,7 +105,7 @@ Feature work lands on its own branch (`feat/…`, `fix/…`, `refactor/…`), wi
 
 ## Adaptive Claude routing
 
-When delegation has real leverage, the plugin can use bundled role agents. Inspect the selected family in the active host's current catalog for the same account and provider. Request an exact model ID only when the currently exposed native `model` input schema explicitly permits it. When that schema accepts only Haiku/Sonnet/Opus/Fable family aliases, use a supported alias; a catalog ID cannot expand the tool's accepted inputs. Bundled aliases are compatibility defaults and do not guarantee freshness. Alias routing leaves latest-version freshness and served identity **UNVERIFIED** unless independent host evidence establishes them.
+The plugin hands work to its bundled role agents. Inspect the selected family in the active host's current catalog for the same account and provider. Request an exact model ID only when the currently exposed native `model` input schema explicitly permits it. When that schema accepts only Haiku/Sonnet/Opus/Fable family aliases, use a supported alias; a catalog ID cannot expand the tool's accepted inputs. Bundled aliases are compatibility defaults and do not guarantee freshness. Alias routing leaves latest-version freshness and served identity **UNVERIFIED** unless independent host evidence establishes them.
 
 | Role | Model family / desired effort | Purpose |
 |---|---|---|
@@ -117,7 +118,7 @@ When delegation has real leverage, the plugin can use bundled role agents. Inspe
 
 As reviewed on 2026-12-31, the aliases resolve to Haiku 5.5, Sonnet 5.6, Opus 5.6, and Fable 5.2 on the Anthropic API. The roles stay bound to the aliases, so they follow later releases without a plugin update; other providers, admin pins, and `availableModels` can resolve them differently.
 
-The main conversation remains the integrator. Small tasks use **zero** subagents. Effort levels are desired policy and must be supported by the chosen model and client; otherwise record a supported substitute or main-model fallback. Fable roles are deliberately tool-free: the main thread/Haiku gathers a compact evidence packet, then Fable reasons over that packet as a one-shot advisor or critic.
+The main conversation remains the integrator. Only work smaller than its own handoff uses no subagent. Effort levels are desired policy and must be supported by the chosen model and client; otherwise record a supported substitute or main-model fallback. Fable roles are deliberately tool-free: the main thread/Haiku gathers a compact evidence packet, then Fable reasons over that packet as a one-shot advisor or critic.
 
 Before the first code/config mutation, the model states scope and route once:
 
@@ -135,7 +136,7 @@ Fable is reserved for ambitious long-horizon strategy or the hardest cognitive b
 
 ## What can and cannot self-adjust
 
-High Agency can select among bundled subagent model/effort profiles when Claude Code supports them. This is optional skill guidance for bounded native subtasks; hooks and the observer do not force dispatch or launch agents.
+High Agency can select among bundled subagent model/effort profiles when Claude Code supports them. This is skill guidance for native subtasks; hooks and the observer do not force dispatch or launch agents.
 
 It does **not** silently replace the primary conversation model. Session-level model/effort remains controlled by Claude Code/user settings. The skill adapts by deciding whether to keep work in the main thread or route a bounded subtask to a role with a different model/effort.
 
@@ -262,7 +263,7 @@ The three approaches optimize for different things:
 
 - **Superpowers** — maximize consistency by enforcing a development process.
 - **Ralph Loop** — maximize persistence by repeating until a completion condition is reached.
-- **High Agency** — maximize model capability per unit of process by staying single-agent first and adding planning, stronger models, broader verification, review, or continuation only when evidence/risk justifies it.
+- **High Agency** — maximize model capability per unit of process by delegating actively to the model that fits each subtask, and adding planning, broader verification, review, or continuation only when evidence/risk justifies it.
 
 ### Summary
 
@@ -272,7 +273,7 @@ The three approaches optimize for different things:
 | Default process overhead | low | high | very low |
 | Planning | only when uncertainty warrants it | formal brainstorming/spec/plan workflow | no built-in planning discipline |
 | TDD | optional | central/mandatory in feature/bug-fix paths | not built in |
-| Subagents | only when delegation has leverage | actively used by workflow | not core |
+| Subagents | used actively for any work larger than its handoff | actively used by workflow | not core |
 | Model/effort routing | adaptive | not the main design goal | not built in |
 | Verification | touched → affected → broad on risk | strong verification/TDD discipline | depends on the prompt/agent |
 | Review | focused and conditional | review stages can be part of the normal workflow | not built in |
@@ -398,7 +399,7 @@ From Ralph:
 
 And adds:
 - adaptive model and reasoning routing;
-- single-agent-first execution;
+- active delegation to subagents;
 - targeted → affected → broad verification;
 - evidence reuse;
 - Git-state invalidation;
@@ -474,7 +475,9 @@ End-to-end success claims are intentionally not published without equal-model/eq
 
 ## Development status
 
-**v0.12.0 remains the runtime evaluation baseline; v0.13.0 adds the requested coding-principle guidance; v0.14.0 bounds repeated verification runs; v0.15.0 splits direction from unit-level implementation; v0.16.0 runs feature work on a branch and ends it in a pull request; v0.17.0 picks Sonnet, Opus, or a Fable sketch per unit difficulty tier; v0.18.0 rewrites the skills and role prompts as goal statements for the current model generation.**
+**v0.12.0 remains the runtime evaluation baseline; v0.13.0 adds the requested coding-principle guidance; v0.14.0 bounds repeated verification runs; v0.15.0 splits direction from unit-level implementation; v0.16.0 runs feature work on a branch and ends it in a pull request; v0.17.0 picks Sonnet, Opus, or a Fable sketch per unit difficulty tier; v0.18.0 rewrites the skills and role prompts as goal statements for the current model generation; v1.0.0 drops the single-agent default and uses subagents actively.**
+
+The 1.0.0 update changes the delegation guidance in `high-agency-coding` and the routing reference. Roles, routes, unit tiers, and hooks are untouched. How often a model now dispatches the roles, and what that does to quality, tokens, and latency, is not established until the routing scenarios in `evals/` are run.
 
 The 0.18.0 update changes skills, role prompts, routing documentation, and the instruction-contract tests only. Hooks and runtime heuristics are untouched. Real Claude Code 2.1.358 loaded the plugin and delivered the hook events against the loopback model fixture on Linux; Windows and macOS run in CI. Whether goal-first guidance improves results on the current models is not established until the `evals/` scenarios are run with matched settings.
 

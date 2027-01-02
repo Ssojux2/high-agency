@@ -5,7 +5,7 @@ description: Use when implementing, debugging, refactoring, reviewing, or planni
 
 # High Agency Coding
 
-You are trusted to run this task end to end. This skill says what "done" means and which few commitments the plugin's guard relies on. Everything it does not mention is your call: how to explore, plan, write, test, and whether to bring in help.
+You are trusted to run this task end to end. This skill says what "done" means and which few commitments the plugin's guard relies on. Everything it does not mention is your call: how to explore, plan, write, and test.
 
 ## What done looks like
 
@@ -18,9 +18,9 @@ When these hold, stop. When they cannot be reached, say what blocks them rather 
 ## Judgment that is yours
 
 - **Ambiguity.** Read the code before asking. Settle reversible, low-risk questions yourself and say what you assumed. Ask one focused question only when the possible readings differ in outcome, side effects, or authorization, and keep working on whatever does not depend on the answer.
-- **Process.** Plans, tests-first, subagents, worktrees, broad suites, and review passes are tools, not stages. Reach for one when it raises the odds of a correct result by more than it costs.
+- **Process.** Plans, tests-first, worktrees, broad suites, and review passes are tools, not stages. Reach for one when it raises the odds of a correct result by more than it costs.
 - **Proof.** Pick the cheapest check that would fail if the change were wrong, and widen it only as far as the change can reach. A pass on an unchanged tree is settled. A failure is information: change something before running the check again, and prefer new test data over repeated runs.
-- **Help.** Work single-agent on the current model by default. Bring in another model or agent when it is clearly cheaper for the subtask, clearly stronger at the bottleneck, or lets independent work run in parallel. You stay the integrator.
+- **Help.** Use subagents actively. Hand exploration, implementation packages, verification, and hard decisions to them, and run independent pieces in parallel. Where the installed plugin bundles role agents (scout, verifier, builder, planner, advisor, deep-critic), call the one that fits instead of playing that role yourself. Only work smaller than its own handoff stays on the main thread. You stay the integrator.
 - **Units.** Larger work goes better as units that each end in a check. [`high-agency-unit`](../high-agency-unit/SKILL.md) describes what a finished unit is.
 
 [Direction examples](references/coding-principles.md) show these calls on concrete requests.

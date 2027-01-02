@@ -55,7 +55,7 @@ If `PLUGIN_DATA` is unavailable, pass `--state-dir` only with the routing-state 
 
 Flag these conditions:
 
-- **WARN** `agents.enabled = false`: adaptive subagent routing is unavailable; High Agency should stay single-agent.
+- **WARN** `agents.enabled = false`: adaptive subagent routing is unavailable; High Agency should work on the main thread only.
 - **WARN** `allow_managed_hooks_only = true`: bundled High Agency hooks may be skipped unless deployed as managed hooks.
 - **INFO** low concurrency: parallel delegation may be limited, but correctness should not depend on parallelism.
 - **INFO** default subagent model/effort: explicit High Agency spawn settings take precedence when the runtime supports them.

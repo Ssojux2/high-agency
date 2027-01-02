@@ -1,6 +1,8 @@
 # high-agency
 
-Version: **0.18.0**
+Version: **1.0.0**
+
+Version 1.0.0 drops the single-agent default: `high-agency-coding` tells the main thread to use subagents actively through the delegated routes, keeping only work smaller than its own handoff. Hooks, routes, the catalog helper, and unit tiers are unchanged.
 
 Version 0.18.0 rewrites the skills as goal statements: they say what a finished task, unit, or pass looks like and leave the method to the model. It adds the T1–T4 unit difficulty tiers, and the routing reference names the current releases of each family (GPT-6 Luna, GPT-6.1 Terra, GPT-6.2 Sol, GPT-6.3 Astra). Hooks, the preflight format, the routes, and the catalog helper are unchanged.
 
@@ -30,7 +32,7 @@ Lightweight Codex plugin containing:
 
 ## Routing and evidence
 
-The current main model stays the integrator. Native subtask delegation is optional skill guidance; plugin code does not force dispatch or launch agents. Resolve exact model IDs and supported efforts from the active host's current catalog rather than a fixed release list.
+The current main model stays the integrator. Active delegation to native subagents is skill guidance; plugin code does not force dispatch or launch agents. Resolve exact model IDs and supported efforts from the active host's current catalog rather than a fixed release list.
 
 | Work | Family preference order |
 |---|---|
