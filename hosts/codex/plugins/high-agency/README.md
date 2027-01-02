@@ -1,6 +1,8 @@
 # high-agency
 
-Version: **0.18.0**
+Version: **1.0.0**
+
+Version 1.0.0 aligns the version with the other harnesses. The shared `high-agency-coding` skill gains an instruction to call bundled role agents as subagents; this plugin bundles none, so its routing is unchanged.
 
 Version 0.18.0 rewrites the skills as goal statements: they say what a finished task, unit, or pass looks like and leave the method to the model. It adds the T1–T4 unit difficulty tiers, and the routing reference names the current releases of each family (GPT-6 Luna, GPT-6.1 Terra, GPT-6.2 Sol, GPT-6.3 Astra). Hooks, the preflight format, the routes, and the catalog helper are unchanged.
 

@@ -1,9 +1,10 @@
 # high-agency (Google Antigravity Plugin)
 
-Version: **0.18.0**
+Version: **1.0.0**
 
 Native Google Antigravity (`agy`) plugin adapted from [`Ssojux2/high-agency-claude-code`](https://github.com/Ssojux2/high-agency-claude-code):
 
+- **1.0.0**: `high-agency-coding` tells the main thread to call a matching bundled role through `invoke_subagent` instead of playing that role itself. Hooks, roles, routes, and unit tiers are unchanged.
 - **0.18.0**: Skills and role prompts rewritten as goal statements: they say what a finished task, unit, or pass looks like and leave the method to the model. The routing reference records what the tiers map to today (`flash_lite` → Gemini 3.5 Flash-Lite, `flash` → Gemini 4 Hydrogen (High), `pro` → Gemini 4 Hydrogen (XHigh), observed on agy 1.5.13+). Hooks, the preflight format, the roles, and the T1–T4 unit tiers are unchanged.
 - **0.17.0**: Grades each unit T1–T4 by difficulty (`flash` for T1/T2, `pro` for T3, tool-free `pro` advisor sketch first for T4).
 - **0.16.0**: Runs feature work on its own branch, commits each verified unit, and opens a pull request ([`branch-and-pr.md`](skills/high-agency-coding/references/branch-and-pr.md)).

@@ -2,7 +2,7 @@
 
 High Agency is a lightweight coding scaffold that trusts the model. It states what a finished task looks like and leaves the method to the LLM, then spends extra process, stronger models, or deeper effort only where they materially improve correctness.
 
-Current version: **0.18.0**
+Current version: **1.0.0**
 
 > **High Agency now lives in [Ssojux2/high-agency](https://github.com/Ssojux2/high-agency).** That repository packages the same skills for every harness and is where changes land first; install from there. This repository is a mirror of its `hosts/claude-code/` directory and carries the identical Claude Code plugin.
 
@@ -70,7 +70,7 @@ This is an instruction change. It does not claim a measured quality or cost gain
 
 ## Core behavior
 
-`high-agency-coding` defaults to **single-agent execution with the current model**, and treats plans, TDD, worktrees, subagents, full suites, and review stages as tools the model reaches for when they pay, not as stages.
+`high-agency-coding` defaults to **single-agent execution with the current model**, and treats plans, TDD, worktrees, subagents, full suites, and review stages as tools the model reaches for when they pay, not as stages. The exception is the bundled roles: when part of a task fits one, the main thread calls it as a subagent unless the work is smaller than its handoff.
 
 A task is done when:
 
@@ -93,6 +93,7 @@ Feature work lands on its own branch (`feat/…`, `fix/…`, `refactor/…`), wi
 
 | Version | Change |
 |---|---|
+| 1.0.0 | `high-agency-coding` tells the main thread to call a matching bundled role as a subagent instead of playing that role itself. Hooks, roles, and routes unchanged. |
 | 0.18.0 | Skills and role prompts rewritten as goal statements; routing reference updated to Haiku 5.5, Sonnet 5.6, Opus 5.6, and Fable 5.2; CI baseline moved to Claude Code 2.1.358. Hooks unchanged. |
 | 0.17.0 | Unit difficulty tiers T1–T4 pick Sonnet, Opus, or a Fable sketch for delegated units. |
 | 0.16.0 | Feature work runs on a branch and ends in a pull request. |
@@ -474,7 +475,9 @@ End-to-end success claims are intentionally not published without equal-model/eq
 
 ## Development status
 
-**v0.12.0 remains the runtime evaluation baseline; v0.13.0 adds the requested coding-principle guidance; v0.14.0 bounds repeated verification runs; v0.15.0 splits direction from unit-level implementation; v0.16.0 runs feature work on a branch and ends it in a pull request; v0.17.0 picks Sonnet, Opus, or a Fable sketch per unit difficulty tier; v0.18.0 rewrites the skills and role prompts as goal statements for the current model generation.**
+**v0.12.0 remains the runtime evaluation baseline; v0.13.0 adds the requested coding-principle guidance; v0.14.0 bounds repeated verification runs; v0.15.0 splits direction from unit-level implementation; v0.16.0 runs feature work on a branch and ends it in a pull request; v0.17.0 picks Sonnet, Opus, or a Fable sketch per unit difficulty tier; v0.18.0 rewrites the skills and role prompts as goal statements for the current model generation; v1.0.0 has the main thread call matching bundled roles as subagents.**
+
+The 1.0.0 update adds one instruction to `high-agency-coding` and changes nothing else in the skills, roles, routing reference, or hooks. How often a model now dispatches the roles, and whether that helps, is not established until the routing scenarios in `evals/` are run.
 
 The 0.18.0 update changes skills, role prompts, routing documentation, and the instruction-contract tests only. Hooks and runtime heuristics are untouched. Real Claude Code 2.1.358 loaded the plugin and delivered the hook events against the loopback model fixture on Linux; Windows and macOS run in CI. Whether goal-first guidance improves results on the current models is not established until the `evals/` scenarios are run with matched settings.
 

@@ -1,6 +1,8 @@
 # high-agency
 
-Version: **0.18.0**
+Version: **1.0.0**
+
+Version 1.0.0 adds one instruction to `high-agency-coding`: when part of a task fits a bundled role, the main thread calls that role as a subagent instead of playing it. Hooks, roles, routes, and unit tiers are unchanged.
 
 Version 0.18.0 rewrites the skills and role prompts as goal statements: they say what a finished task, unit, or pass looks like and leave the method to the model. The routing reference names the models the aliases resolve to today (Haiku 5.5, Sonnet 5.6, Opus 5.6, Fable 5.2). Hooks, the preflight format, the roles, and the T1–T4 unit tiers are unchanged.
 

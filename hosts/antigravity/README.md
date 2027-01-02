@@ -2,7 +2,7 @@
 
 High Agency is a lightweight coding scaffold for **Google Antigravity** (`agy` CLI, Antigravity 2.0, and Antigravity IDE), adapted from [`Ssojux2/high-agency-claude-code`](https://github.com/Ssojux2/high-agency-claude-code). It trusts the model: it states what a finished task looks like and leaves the method to the LLM, then spends extra process, stronger subagent models (`flash_lite`, `flash`, `pro`), or deeper effort only where they materially improve correctness.
 
-Current version: **0.18.0**
+Current version: **1.0.0**
 
 > **High Agency now lives in [Ssojux2/high-agency](https://github.com/Ssojux2/high-agency).** That repository packages the same skills for every harness and is where changes land first; install from there. This repository is a mirror of its `hosts/antigravity/` directory and carries the identical Google Antigravity plugin.
 
@@ -74,7 +74,7 @@ This is an instruction change. It does not claim a measured quality or cost gain
 
 ## Core behavior
 
-`high-agency-coding` defaults to **single-agent execution with the current model**, and treats plan artifacts, TDD, worktrees, subagent fan-out, `/swarm`, full suites, and review stages as tools the model reaches for when they pay, not as stages.
+`high-agency-coding` defaults to **single-agent execution with the current model**, and treats plan artifacts, TDD, worktrees, subagent fan-out, `/swarm`, full suites, and review stages as tools the model reaches for when they pay, not as stages. The exception is the bundled roles: when part of a task fits one, the main thread calls it as a subagent unless the work is smaller than its handoff.
 
 A task is done when:
 
@@ -97,6 +97,7 @@ Feature work lands on its own branch (`feat/…`, `fix/…`, `refactor/…`), wi
 
 | Version | Change |
 |---|---|
+| 1.0.0 | `high-agency-coding` tells the main thread to call a matching bundled role as a subagent instead of playing that role itself. Hooks, roles, and routes unchanged. |
 | 0.18.0 | Skills and role prompts rewritten as goal statements; routing reference records the current tier mapping. Hooks unchanged. |
 | 0.17.0 | Initial Antigravity release, with unit difficulty tiers T1–T4. |
 

@@ -21,6 +21,7 @@ When these hold, stop. When they cannot be reached, say what blocks them rather 
 - **Process.** Plans, tests-first, subagents, worktrees, broad suites, and review passes are tools, not stages. Reach for one when it raises the odds of a correct result by more than it costs.
 - **Proof.** Pick the cheapest check that would fail if the change were wrong, and widen it only as far as the change can reach. A pass on an unchanged tree is settled. A failure is information: change something before running the check again, and prefer new test data over repeated runs.
 - **Help.** Work single-agent on the current model by default. Bring in another model or agent when it is clearly cheaper for the subtask, clearly stronger at the bottleneck, or lets independent work run in parallel. You stay the integrator.
+- **Roles.** Where the installed plugin bundles role agents (scout, verifier, builder, planner, advisor, deep-critic), call the matching role as a subagent whenever part of the task fits it, instead of playing that role on the main thread. This takes precedence over the single-agent default; only work smaller than its own handoff stays with you.
 - **Units.** Larger work goes better as units that each end in a check. [`high-agency-unit`](../high-agency-unit/SKILL.md) describes what a finished unit is.
 
 [Direction examples](references/coding-principles.md) show these calls on concrete requests.

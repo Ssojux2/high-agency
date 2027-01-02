@@ -2,7 +2,7 @@
 
 High Agency is a lightweight coding scaffold that trusts the model. It states what a finished task looks like and leaves the method to the LLM, then spends extra process, stronger models, or deeper reasoning only where they materially improve correctness.
 
-Current version: **0.18.0**
+Current version: **1.0.0**
 
 > **High Agency now lives in [Ssojux2/high-agency](https://github.com/Ssojux2/high-agency).** That repository packages the same skills for every harness and is where changes land first; install from there. This repository is a mirror of its `hosts/codex/` directory and carries the identical Codex plugin.
 
@@ -86,6 +86,7 @@ Feature work lands on its own branch (`feat/…`, `fix/…`, `refactor/…`), wi
 
 | Version | Change |
 |---|---|
+| 1.0.0 | Version aligned with the other harnesses. The shared `high-agency-coding` skill gains an instruction to call bundled role agents as subagents; this plugin bundles none, so its routing is unchanged. |
 | 0.18.0 | Skills rewritten as goal statements; unit difficulty tiers T1–T4 added; routing reference updated to GPT-6 Luna, GPT-6.1 Terra, GPT-6.2 Sol, and GPT-6.3 Astra; CI baseline moved to Codex 0.180.0. Hooks unchanged. (0.17.0 was a Claude Code-only release and is skipped here.) |
 | 0.16.0 | Feature work runs on a branch and ends in a pull request. |
 | 0.15.0 | Direction (`high-agency-coding`) and unit (`high-agency-unit`) layers split; the unit layer adapts the `pstack` plugin from [`cursor/plugins`](https://github.com/cursor/plugins/tree/2eaf46574b25cdf7ef8c849837099b866b7438ce/pstack) (MIT) in original wording. See [attribution](plugins/high-agency/skills/high-agency-unit/references/unit-craft.md). |

@@ -2,7 +2,7 @@
 
 Goal-first coding guidance for AI coding harnesses. One set of skills, packaged for Claude Code, Codex, and Google Antigravity, and installable as plain Agent Skills anywhere else.
 
-Current version: **0.18.0**
+Current version: **1.0.0**
 
 ## What it does
 

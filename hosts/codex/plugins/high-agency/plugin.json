@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "high-agency",
-  "version": "0.18.0",
+  "version": "1.0.0",
   "description": "Goal-first coding guidance that trusts the model: clear outcomes, impact calibration, Luna/Sol/Astra model routing, evidence-based verification, and bounded autonomous iteration for Codex.",
   "license": "MIT",
   "keywords": [
